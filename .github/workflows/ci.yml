@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - name: lib/ matches its sources
+        run: git diff --exit-code
+  consumer:
+    # The image our GitLab pipelines use: no git, no Node, no tokens.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    container: oven/bun:1.4
+    steps:
+      - uses: actions/checkout@v4
+      - run: bun scripts/smoke.ts "github:BopStack/ratlint#$GITHUB_SHA"

@@ -1,0 +1,44 @@
+{
+	"name": "@bopstack/ratlint",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Ratstack's TypeScript rules as one pinned oxlint setup for BopStack repositories",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "bun@1.4.5",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/BopStack/ratlint.git"
+	},
+	"bin": {
+		"ratlint": "./bin/ratlint.js"
+	},
+	"exports": {
+		".": {
+			"types": "./lib/preset.d.ts",
+			"default": "./lib/preset.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"sync": "bun scripts/sync.ts",
+		"build": "bun scripts/build.ts",
+		"lint": "bun bin/ratlint.js -c ratlint.self.ts",
+		"typecheck": "tsrs --noEmit",
+		"test": "bun --bun vitest run",
+		"smoke": "bun scripts/smoke.ts",
+		"check": "bun run build && bun run typecheck && bun run lint && bun run test"
+	},
+	"dependencies": {
+		"@effect/tsgo": "0.79.0",
+		"oxlint": "1.98.0",
+		"tsrs": "7.1.0"
+	},
+	"devDependencies": {
+		"@effect/vitest": "4.2.2",
+		"@oxlint/plugins": "1.98.0",
+		"@types/bun": "1.4.5",
+		"effect": "4.2.2",
+		"vitest": "5.1.2"
+	}
+}
