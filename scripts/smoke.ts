@@ -67,7 +67,7 @@ try {
 	await expectLint("a new violation fails", 1, "effecttsgo(floating-effect)");
 	await rm(join(repo, "src/new.ts"));
 	await Bun.write(join(repo, "src/old.ts"), 'export const id = "a";\n');
-	await expectLint("a fixed violation must leave the record", 1, "--prune-suppressions");
+	await expectLint("a fixed violation must leave the record", 1, "suppressions that do not occur anymore");
 	await expectLint("pruning succeeds", 0, "", "--prune-suppressions");
 	await expectLint("a clean repository passes", 0, "");
 	await Bun.write(join(repo, "src/old.ts"), old);
